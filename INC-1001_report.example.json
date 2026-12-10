@@ -1,0 +1,19 @@
+{
+  "incident_id": "INC-1001",
+  "status": "RESOLVED (SIMULATED)",
+  "narrative": "Inter-VLAN access from VLAN 10 to VLAN 20 failed because SW1 trunk Gi1/0/24 permitted only VLAN 10. After Critic-approved change adding VLAN 20 and human approval, simulated connectivity succeeded.",
+  "sections": {
+    "evidence": [
+      "connectivity_test: inter-VLAN ping failed before change",
+      "trunk_diagnostics: allowed VLANs [10] on GigabitEthernet1/0/24",
+      "router_diagnostics: subinterfaces for VLAN 10 and 20 up"
+    ],
+    "root_cause": "Incomplete trunk allowed VLAN list on SW1",
+    "corrective_action": {
+      "proposed": "Add VLAN 20 to SW1 trunk allowed list",
+      "approved": true,
+      "executed": true,
+      "verified": true
+    }
+  }
+}

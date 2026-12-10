@@ -1,0 +1,1 @@
+"""FastAPI surface for Researcher, Critic, and Summarizer agents."""

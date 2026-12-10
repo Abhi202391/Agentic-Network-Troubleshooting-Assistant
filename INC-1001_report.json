@@ -1,0 +1,6 @@
+{
+  "incident_id": "INC-1001",
+  "status": "PENDING",
+  "narrative": "The proposed corrective action to add VLAN 20 to the allowed VLANs on the trunk interface was not approved due to missing trunk/VLAN evidence. As a result, the network configuration remains unchanged and the issue persists.",
+  "sections": {}
+}

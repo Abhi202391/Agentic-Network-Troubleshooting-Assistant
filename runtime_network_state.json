@@ -1,0 +1,80 @@
+{
+  "devices": [
+    {
+      "id": "SW1",
+      "hostname": "SW1",
+      "role": "access_distribution",
+      "platform": "Cisco Catalyst 9300",
+      "management_ip": "10.0.0.2",
+      "status": "reachable"
+    },
+    {
+      "id": "R1",
+      "hostname": "R1",
+      "role": "router",
+      "platform": "Cisco ISR 4331",
+      "management_ip": "10.0.0.1",
+      "status": "reachable"
+    }
+  ],
+  "vlans": [
+    {"id": 10, "name": "EMPLOYEES", "description": "Employee workstations"},
+    {"id": 20, "name": "APP_SERVERS", "description": "Application servers"},
+    {"id": 1, "name": "default", "description": "Native VLAN"}
+  ],
+  "switches": {
+    "SW1": {
+      "vlan_membership": {
+        "10": ["GigabitEthernet1/0/1", "GigabitEthernet1/0/2", "GigabitEthernet1/0/3"],
+        "20": ["GigabitEthernet1/0/11", "GigabitEthernet1/0/12"]
+      },
+      "trunks": [
+        {
+          "interface": "GigabitEthernet1/0/24",
+          "mode": "802.1Q",
+          "native_vlan": 1,
+          "allowed_vlans": [10],
+          "status": "up",
+          "connected_to": "R1 GigabitEthernet0/0"
+        }
+      ]
+    }
+  },
+  "routers": {
+    "R1": {
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "status": "up",
+          "description": "Trunk to SW1"
+        }
+      ],
+      "subinterfaces": [
+        {
+          "name": "GigabitEthernet0/0.10",
+          "encapsulation_dot1q": 10,
+          "ip_address": "192.168.10.1",
+          "subnet_mask": "255.255.255.0",
+          "status": "up"
+        },
+        {
+          "name": "GigabitEthernet0/0.20",
+          "encapsulation_dot1q": 20,
+          "ip_address": "192.168.20.1",
+          "subnet_mask": "255.255.255.0",
+          "status": "up"
+        }
+      ],
+      "routing_table": [
+        {"prefix": "192.168.10.0/24", "next_hop": "connected", "interface": "GigabitEthernet0/0.10"},
+        {"prefix": "192.168.20.0/24", "next_hop": "connected", "interface": "GigabitEthernet0/0.20"}
+      ]
+    }
+  },
+  "connectivity_tests": {
+    "default_source": {"host": "PC-VLAN10", "ip": "192.168.10.50", "vlan": 10},
+    "default_destination": {"host": "SRV-VLAN20", "ip": "192.168.20.10", "vlan": 20}
+  },
+  "action_history": [],
+  "applied_changes": []
+}

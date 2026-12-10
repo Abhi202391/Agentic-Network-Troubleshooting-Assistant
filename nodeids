@@ -1,0 +1,7 @@
+[
+  "tests/test_simulator.py::test_apply_trunk_change_restores_connectivity",
+  "tests/test_simulator.py::test_duplicate_change_rejected",
+  "tests/test_simulator.py::test_inter_vlan_ping_fails_with_trunk_fault",
+  "tests/test_tools.py::test_simulated_change_requires_approval",
+  "tests/test_tools.py::test_tool_allowlist_blocks_unknown"
+]

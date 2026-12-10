@@ -1,0 +1,28 @@
+{
+  "articles": [
+    {
+      "id": "kb-intervlan-ros",
+      "title": "Router-on-a-stick inter-VLAN routing",
+      "tags": ["vlan", "routing", "trunk", "ros"],
+      "content": "Inter-VLAN routing on a single trunk requires 802.1Q subinterfaces on the router with correct VLAN encapsulation, and switch trunk ports must permit all VLANs that need routed transit. Missing VLANs on the trunk prevent tagged frames from reaching the router subinterface."
+    },
+    {
+      "id": "kb-trunk-allowed",
+      "title": "Trunk allowed VLAN list",
+      "tags": ["trunk", "vlan", "switch"],
+      "content": "On Cisco switches, 'switchport trunk allowed vlan' restricts which VLAN IDs traverse a trunk. If VLAN 20 is absent from the allowed list, hosts in VLAN 20 cannot use that trunk for inter-VLAN traffic even when router subinterfaces exist."
+    },
+    {
+      "id": "kb-verify-connectivity",
+      "title": "Connectivity verification",
+      "tags": ["ping", "verification", "troubleshooting"],
+      "content": "After corrective changes, re-run VLAN/trunk diagnostics and simulate end-to-end pings across VLAN boundaries. Intra-VLAN ping success does not prove inter-VLAN routing works."
+    },
+    {
+      "id": "kb-safe-change",
+      "title": "Safe trunk VLAN changes",
+      "tags": ["change", "safety", "trunk"],
+      "content": "When expanding trunk allowed VLANs, add required VLANs without removing existing ones unless explicitly migrating traffic. Document before/after allowed lists."
+    }
+  ]
+}
